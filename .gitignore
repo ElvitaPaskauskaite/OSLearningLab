@@ -1,0 +1,13 @@
+# Build output
+build/
+*.o
+*.out
+*.dSYM/
+
+# Mac and editor clutter
+.DS_Store
+.vscode/
+*.swp
+
+# Private copies of module material - never upload
+lecture-code/
