@@ -49,14 +49,71 @@ int pthread_create(pthread_t *tid,               // 1. the new thread's ID is st
 processes. If `main` returns without joining, **the whole process ends**, and any thread
 still running is killed mid-way.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. Create and join a thread**
 
 ```
-make run
-make run EX=02_join_or_not ARGS=join
-make run EX=05_sum_to_n ARGS=10
-make run EX=05_sum_to_n ARGS="10 20"
+make run EX=01_create_join
 ```
+```
+view examples/01_create_join.c
+```
+
+What to notice: the four arguments of `pthread_create` (labelled in the comment at the top), and that `main` waits with `pthread_join`.
+
+**2. What happens without join**
+
+```
+make run EX=02_join_or_not
+```
+```
+make run EX=02_join_or_not ARGS=join
+```
+```
+view examples/02_join_or_not.c
+```
+
+What to notice: without join, `main` prints `result = 0` and the process ends before the worker finishes. With join, you get 42.
+
+**3. Passing arguments in and results out**
+
+```
+make run EX=03_args_and_results
+```
+```
+view examples/03_args_and_results.c
+```
+
+What to notice: each thread gets its own struct with its range, and writes its sum back into it.
+
+**4. Threads share memory, processes don't**
+
+```
+make run EX=04_threads_vs_processes
+```
+```
+view examples/04_threads_vs_processes.c
+```
+
+What to notice: both threads change the same global `counter`, but each local variable has a different address (its own stack). The forked child's change doesn't reach the parent.
+
+**5. A complete small thread program**
+
+```
+make run EX=05_sum_to_n ARGS=10
+```
+```
+make run EX=05_sum_to_n
+```
+```
+view examples/05_sum_to_n.c
+```
+
+What to notice: with `10` the thread sums 1 to 10 = 55. With no argument, `argc` is wrong, so it prints the usage line and exits with 1. `make` then adds `make: *** [run] Error 1`: that's expected here.
 
 ## Break it
 

@@ -91,12 +91,68 @@ Ways to handle it:
 - **Detection and recovery:** let it happen, find the cycle, then kill or roll back a thread.
 - **Ignore it:** the "ostrich" approach most desktop OSs take.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. A race condition**
 
 ```
-make run                                  # run 01_race several times!
+make run EX=01_race
+```
+```
+view examples/01_race.c
+```
+
+What to notice: the total is usually less than 2,000,000 and changes each run. Run it three times.
+
+**2. Fixed with a mutex**
+
+```
+make run EX=02_mutex_fix
+```
+```
+view examples/02_mutex_fix.c
+```
+
+What to notice: always exactly 2,000,000, because only one thread at a time can be between lock and unlock.
+
+**3. A test-and-set spinlock**
+
+```
+make run EX=03_test_and_set
+```
+```
+view examples/03_test_and_set.c
+```
+
+What to notice: also correct, but it reports how many times threads busy-waited: CPU time spent doing nothing useful.
+
+**4. Producer and consumer**
+
+```
+make run EX=04_producer_consumer
+```
+```
+view examples/04_producer_consumer.c
+```
+
+What to notice: the buffer never goes above 5 or below 0. The producer sleeps when it's full, the consumer when it's empty.
+
+**5. A deadlock, and the fix**
+
+```
+make run EX=05_deadlock
+```
+```
 make run EX=05_deadlock ARGS=ordered
 ```
+```
+view examples/05_deadlock.c
+```
+
+What to notice: each thread holds one lock and waits for the other, so the watchdog gives up after 2 seconds (and `make` reports `Error 1`, which is expected). With `ordered`, both lock A then B, and it finishes.
 
 ## Break it
 

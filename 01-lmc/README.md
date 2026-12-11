@@ -43,15 +43,24 @@ Instruction set: see the table at the top of `include/lmc.h`.
 Notice the program counter is incremented during **fetch**, so a branch only
 has to overwrite it.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. One fetch-decode-execute cycle at a time**
 
 ```
-make run
+make run EX=lmc_trace
+```
+```
 make run EX=lmc_trace ARGS="10 32"
 ```
+```
+view examples/lmc_trace.c
+```
 
-The trace shows each step: program counter, the instruction fetched, how it was decoded,
-and the accumulator afterwards.
+What to notice: each row is one cycle. The program counter moves on during fetch, the instruction splits into opcode (hundreds digit) and address (last two digits), and the accumulator changes during execute. With `10 32` the output is 42.
 
 ## Break it
 

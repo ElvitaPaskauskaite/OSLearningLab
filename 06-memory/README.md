@@ -64,18 +64,43 @@ With a power-of-two page size, page = high bits and offset = low bits (e.g.
   use. The hand sweeps round: a bit of 1 is cleared (second chance) and the hand moves on;
   the first frame with bit 0 is replaced.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. Logical to physical addresses**
 
 ```
-make run
-make run EX=02_pager ARGS="lru 3 DECECBAECABA"
-make run EX=02_pager ARGS="clock 3 DECECBAECABA"
-make run EX=02_pager ARGS="fifo 3 123412512345"
-make run EX=02_pager ARGS="fifo 4 123412512345"
+make run EX=01_address_translation
+```
+```
 make run EX=01_address_translation ARGS="1500 3100 4500"
 ```
+```
+view examples/01_address_translation.c
+```
 
-Use the pager to **check your hand-worked answers**, not to replace them.
+What to notice: page = address / 1024 and offset = address % 1024. Only the page becomes a frame; the offset stays the same. Page 3 isn't valid, so 3100 is a page fault.
+
+**2. FIFO, LRU and Clock step by step**
+
+```
+make run EX=02_pager ARGS="fifo 3 DECECBAECABA"
+```
+```
+make run EX=02_pager ARGS="lru 3 DECECBAECABA"
+```
+```
+make run EX=02_pager ARGS="fifo 4 123412512345"
+```
+```
+view examples/02_pager.c
+```
+
+What to notice: `*` marks a page fault. LRU gets 8 faults here and FIFO 9. The last one shows Belady's anomaly: FIFO with 4 frames gets 10 faults, more than with 3 frames.
+
+Use the pager to check your hand-worked answers, not to replace them.
 
 ## Break it
 

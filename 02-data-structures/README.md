@@ -61,14 +61,43 @@ flowchart LR
 
 When the last node is dequeued, **both** head and tail must become `NULL`.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. Building and walking a linked list**
 
 ```
-make run
+make run EX=01_linked_list_walk
+```
+```
+view examples/01_linked_list_walk.c
 ```
 
-The examples show front insert and list walking, then the same stack and queue ideas
-built on **arrays**, so you can compare them with the linked versions you'll write.
+What to notice: each line prints a node's data and the address of the next node. A new front node points at the old head, then becomes the head. Freeing saves `nextPtr` before `free`.
+
+**2. A stack on an array**
+
+```
+make run EX=02_array_stack
+```
+```
+view examples/02_array_stack.c
+```
+
+What to notice: values come out in reverse order (last in, first out), and the sixth push fails because the array is full.
+
+**3. A circular queue on an array**
+
+```
+make run EX=03_circular_queue
+```
+```
+view examples/03_circular_queue.c
+```
+
+What to notice: values come out in the order they went in (first in, first out). `tail` wraps back to 0, so freed slots at the front are reused.
 
 ## Break it
 

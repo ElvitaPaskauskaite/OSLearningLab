@@ -50,15 +50,45 @@ flowchart LR
     pp["topPtr (StackNode **)"] --> top["top (StackNode *)"] --> node["node {data, next}"]
 ```
 
-## Run it
+## Walk through the examples
+
+Do them in order. For each one: run it, open its code, and check you can explain the output.
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. Pass by value vs by reference**
 
 ```
-make run
+make run EX=01_pass_by_value
+```
+```
+view examples/01_pass_by_value.c
 ```
 
-You'll see `x` and `y` unchanged after `swap_copies` but swapped after
-`swap_pointers`; `box` still NULL (`0x0` on a Mac) after `make_box_wrong` but
-pointing at real memory after `make_box`.
+What to notice: `swap_copies` swaps its own copies, so `x` and `y` don't change. `swap_pointers(&x, &y)` gets their addresses and changes the originals. The two addresses are 4 bytes apart: one `int` each.
+
+**2. Changing a pointer inside a function (`int **`)**
+
+```
+make run EX=02_double_pointer
+```
+```
+view examples/02_double_pointer.c
+```
+
+What to notice: `make_box_wrong(box, 42)` gets a copy of the pointer, so `box` stays `0x0` (NULL). `make_box(&box, 42)` gets the pointer's address, so it can point `box` at new memory. That's why stacks and lists use `push(&top, 5)`.
+
+**3. Structs, arrays and pointer arithmetic**
+
+```
+make run EX=03_structs_and_arrays
+```
+```
+view examples/03_structs_and_arrays.c
+```
+
+What to notice: `marks` and `&marks[0]` are the same address, and `&marks[1]` is 4 bytes further on. `add_bonus` changes the struct through a pointer with `->`.
 
 ## Break it
 

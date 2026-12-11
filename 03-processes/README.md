@@ -54,16 +54,66 @@ shell ── fork() ──> child (a copy of the shell)
 - **Zombie:** the child has exited, but the parent hasn't called `wait` yet.
 - **Orphan:** the parent exited first; the child is adopted by `init`/`launchd`.
 
-## Run it
+## Walk through the examples
+
+> [!TIP]
+> Run these from this chapter's folder. Run each example, then open its code with `view` (vim, read-only). To get back to the Terminal: press `Esc`, type `:q`, press Enter. `:q` only works inside vim.
+
+**1. fork returns twice**
 
 ```
-make run
+make run EX=01_fork_basics
+```
+```
+view examples/01_fork_basics.c
+```
+
+What to notice: the child sees `fork()` return 0 and the parent sees the child's PID. The child changes its own copy of `x`; the parent's `x` stays 100.
+
+**2. Counting processes**
+
+```
+make run EX=02_fork_count
+```
+```
+view examples/02_fork_count.c
+```
+
+What to notice: two forks print four lines, from four different PIDs. Each fork doubles the number of processes.
+
+**3. fork + exec + wait, like a shell**
+
+```
 make run EX=03_exec_wait ARGS="echo hello"
+```
+```
+view examples/03_exec_wait.c
+```
+
+What to notice: the child replaces itself with `echo`, and the parent waits, then prints the child's exit status.
+
+**4. A zombie process**
+
+```
+make run EX=04_zombie
+```
+```
+view examples/04_zombie.c
+```
+
+What to notice: the first `ps` shows STAT `Z`: the child has exited but nobody has waited for it. After `waitpid`, it's gone.
+
+**5. A mini shell**
+
+```
 ./build/05_mini_shell
 ```
 
-In the mini shell, try `ls -l`, `cd ..`, `pwd`, `sleep 3 &`, `ls | wc -l` and `exit`.
-In another Terminal tab, `ps -o pid,ppid,stat,comm` shows the processes it creates.
+Try `ls -l`, `cd ..`, `pwd`, `sleep 3 &`, `ls | wc -l`, then `exit`. Read the code afterwards:
+
+```
+view examples/05_mini_shell.c
+```
 
 ## Break it
 
