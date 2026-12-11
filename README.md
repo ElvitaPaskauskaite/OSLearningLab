@@ -1,39 +1,62 @@
-# os2-in-c
+# OS Learning Lab
 
-A free, self-paced, learn-by-doing companion for **Operating Systems 2** (systems programming in C):
-pointers, data structures, processes, threads, synchronisation, deadlock and memory management.
+[![build and test](https://github.com/ElvitaPaskauskaite/OSLearningLab/actions/workflows/ci.yml/badge.svg)](https://github.com/ElvitaPaskauskaite/OSLearningLab/actions/workflows/ci.yml)
 
-Each chapter has a short lesson, examples you can run and break, exercises with automatic tests,
-and exam-style practice questions.
+A free, self-paced, **learn-by-doing** companion for a second-year **Operating Systems**
+module: systems programming in C, data structures, processes, threads, synchronisation,
+deadlock and memory management.
 
-> Status: under construction. Chapters are added week by week.
+Every chapter has:
 
-## Learning path
+- a short **lesson** (`README.md`) with diagrams,
+- **examples** you can run and break,
+- **exercises** with automatic tests (`make check` prints PASS/FAIL with hints),
+- worked **solutions**, and
+- original **exam-style questions** with hidden answers (`QUESTIONS.md`).
 
-| Chapter | Topic | Status |
-|---|---|---|
-| [00-c-refresher](00-c-refresher/) | Pointers, pass-by-reference, double pointers, structs | Coming soon |
-| [01-lmc](01-lmc/) | Little Man Computer: the fetch-decode-execute cycle | Coming soon |
-| [02-data-structures](02-data-structures/) | Linked lists, stacks, queues | Coming soon |
-| [03-processes](03-processes/) | fork, exec, wait, build a mini shell | Coming soon |
-| [04-threads](04-threads/) | pthreads: create, join, passing arguments | Coming soon |
-| [05-sync](05-sync/) | Race conditions, mutexes, semaphores, producer/consumer, deadlock | Coming soon |
-| [06-memory](06-memory/) | Address translation, FIFO / LRU / Clock page replacement | Coming soon |
+## Start here
 
-## Quick start
+1. Set up your computer: [SETUP.md](SETUP.md). macOS, Linux, Windows (WSL), or no install
+   at all with GitHub Codespaces.
+2. Follow the chapters in order: [LEARNING_PATH.md](LEARNING_PATH.md).
 
-    git clone https://github.com/<your-username>/os2-in-c.git
-    cd os2-in-c
-    make          # build every chapter
-    make check    # run every chapter's tests
+```
+git clone https://github.com/ElvitaPaskauskaite/OSLearningLab.git
+cd OSLearningLab
+make                     # build every example
+cd 00-c-refresher
+make run                 # run this chapter's examples
+make check               # test your exercise answers
+```
 
-You need a C compiler, `make` and `git`. Works on macOS and Linux (Windows: use WSL).
+## Chapters
+
+| # | Chapter | You'll build | Time |
+|---|---|---|---|
+| 00 | [C refresher](00-c-refresher/) | Pointer and pass-by-reference functions | 2-3 h |
+| 01 | [Little Man Computer](01-lmc/) | A full LMC simulator (fetch-decode-execute) | 2-3 h |
+| 02 | [Data structures](02-data-structures/) | Ordered linked list, stack, queue | 4-6 h |
+| 03 | [Processes](03-processes/) | The core of a Unix shell (fork, exec, wait) | 3-4 h |
+| 04 | [Threads](04-threads/) | Multi-threaded sum and map with pthreads | 3-4 h |
+| 05 | [Synchronisation and deadlock](05-sync/) | Mutex counter, semaphore, bounded buffer, Banker's algorithm | 5-7 h |
+| 06 | [Memory](06-memory/) | Address translation, FIFO / LRU / Clock simulator | 3-4 h |
+
+## Useful commands (inside any chapter)
+
+| Command | What it does |
+|---|---|
+| `make run` | Build and run every example |
+| `make run EX=name ARGS="..."` | Run one example with arguments |
+| `make check` | Test your code in `exercises/` |
+| `make check-solutions` | Test the worked solutions |
+| `make clean` | Delete the `build/` folder |
 
 ## About
 
-Written by a student while studying the module, as revision and to help future students.
-All code and questions are original. No lecture or lab material is included.
+Written by a student while studying the module, as revision and to help the students who come
+after. All code and questions are original; no lecture, lab or exam material is included.
+Found a mistake or something unclear? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-MIT - see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
