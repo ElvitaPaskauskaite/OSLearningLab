@@ -5,7 +5,7 @@ no web framework and no HTTP library. It will serve the OSLearningLab study site
 
 ## Milestones
 
-- [ ] 1. A TCP server that accepts a connection and replies
+- [x] 1. A TCP server that accepts a connection and replies
 - [ ] 2. A valid HTTP response a browser can display
 - [ ] 3. Read and parse the browser's request
 - [ ] 4. Serve real files from a folder
